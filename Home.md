@@ -23,9 +23,11 @@ Docker已按照如何在Ubuntu 18.04上安裝和使用Docker的步驟1 和步驟
 我們將檢查當前版本，如有必要，請在下面的命令中對其進行更新：
 
 `sudo curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose`
+
 接下來，我們將設置權限：
 
 `sudo chmod +x /usr/local/bin/docker-compose`
+
 然後，我們將通過檢查版本來驗證安裝是否成功：
 
 `docker-compose --version`
