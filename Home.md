@@ -1,3 +1,5 @@
+[原文](https://www.digitalocean.com/community/tutorials/how-to-install-docker-compose-on-ubuntu-18-04)
+
 如何在Ubuntu 18.04上安裝Docker Compose
 發表2018年7月9日 250.1k 觀看 DOCKER 
  68930a325bec611115077ff82a88ba57ce370372
