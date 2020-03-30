@@ -22,17 +22,17 @@ Docker已按照如何在Ubuntu 18.04上安裝和使用Docker的步驟1 和步驟
 
 我們將檢查當前版本，如有必要，請在下面的命令中對其進行更新：
 
-sudo curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose
+`sudo curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose`
 接下來，我們將設置權限：
 
-sudo chmod +x /usr/local/bin/docker-compose
+`sudo chmod +x /usr/local/bin/docker-compose`
 然後，我們將通過檢查版本來驗證安裝是否成功：
 
-docker-compose --version
+`docker-compose --version`
 這將打印出我們安裝的版本：
 
-Output
-docker-compose version 1.21.2, build a133471
+`Output`
+`docker-compose version 1.21.2, build a133471`
 現在我們已經安裝了Docker Compose，我們準備運行一個“ Hello World”示例。
 
 第2步—使用Docker Compose運行容器
@@ -44,12 +44,13 @@ mkdir hello-world
 cd hello-world
 然後，我們將創建YAML文件：
 
-nano docker-compose.yml
+`nano docker-compose.yml`
 將以下內容放入文件中，保存文件，然後退出文本編輯器：
 
-docker-compose.yml
-my-test:
- image: hello-world
+`docker-compose.yml`
+`my-test:`
+ `image: hello-world`
+
 YAML文件中的第一行用作容器名稱的一部分。第二行指定用於創建容器的圖像。當我們運行命令時docker-compose up，它將根據我們指定的名稱查找本地圖像hello-world。有了這個，我們將保存並退出文件。
 
 我們可以使用以下docker images命令在系統上手動查看圖像：
@@ -57,38 +58,33 @@ YAML文件中的第一行用作容器名稱的一部分。第二行指定用於�
 docker images
 如果根本沒有本地圖像，則僅顯示列標題：
 
-Output
-REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+`Output`
+`REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE`
 現在，當仍在~/hello-world目錄中時，我們將執行以下命令：
 
-docker-compose up
+`docker-compose up`
 第一次運行該命令時，如果沒有名為的本地映像hello-world，則Docker Compose將從Docker Hub公共存儲庫中提取該映像：
 
-Output
-Pulling my-test (hello-world:latest)...
-latest: Pulling from library/hello-world
-c04b14da8d14: Downloading [==================================================>] c04b14da8d14: Extracting [==================================================>]  c04b14da8d14: Extracting [==================================================>]  c04b14da8d14: Pull complete
-Digest: sha256:0256e8a36e2070f7bf2d0b0763dbabdd67798512411de4cdcf9431a1feb60fd9
-Status: Downloaded newer image for hello-world:latest
-. . .
+
 拉出映像後，docker-compose創建一個容器，附加並運行hello程序，該程序又確認安裝似乎正在運行：
 
-Output
-. . .
-Creating helloworld_my-test_1...
-Attaching to helloworld_my-test_1
-my-test_1 |
-my-test_1 | Hello from Docker.
-my-test_1 | This message shows that your installation appears to be working correctly.
-my-test_1 |
-. . .
+`Output`
+`. . .`
+`Creating helloworld_my-test_1...`
+`Attaching to helloworld_my-test_1`
+`my-test_1 |`
+`my-test_1 | Hello from Docker.`
+`my-test_1 | This message shows that your installation appears to be working correctly.`
+`my-test_1 |`
+`. . .`
 然後，它打印出對其所做的解釋：
 
-Output of docker-compose up
-1. The Docker client contacted the Docker daemon.
-2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
-3. The Docker daemon created a new container from that image which runs the executable that produces the output you are currently reading.
-4. The Docker daemon streamed that output to the Docker client, which sent it to your terminal.
+`Output of docker-compose up`
+`1. The Docker client contacted the Docker daemon.`
+`2. The Docker daemon pulled the "hello-world" image from the Docker Hub.`
+`3. The Docker daemon created a new container from that image which runs the executable that produces the output you are currently reading.`
+`4. The Docker daemon streamed that output to the Docker client, which sent it to your terminal.`
+
 Docker容器僅在命令處於活動狀態時才運行，因此一旦hello運行完成，容器就會停止。因此，當我們查看活動的進程時，將出現列標題，但由於該hello-world容器未運行，因此不會列出該容器。
 
 docker ps
