@@ -1,27 +1,5 @@
 [原文](https://www.digitalocean.com/community/tutorials/how-to-install-docker-compose-on-ubuntu-18-04)
 
-如何在Ubuntu 18.04上安裝Docker Compose
-發表2018年7月9日 250.1k 觀看 DOCKER 
- 68930a325bec611115077ff82a88ba57ce370372
-由梅麗莎·安德森
-成為作者
-不使用Ubuntu 18.04嗎？選擇其他版本：
-CentOS的7
-Debian 9
-Debian 10
-Ubuntu 16.04
-Ubuntu 14.04
-自動化Docker
-請求
-自動重擊
-請求
-自動Ansible
-請求
-CentOS 8
-請求
-Debian 8
-請求
-查看全部
 介紹
 
 Docker是用於自動化Linux應用程序在軟件容器中的部署的出色工具，但是要充分利用Docker的潛力，應用程序的每個組件都應在自己的單獨容器中運行。對於具有許多組件的複雜應用程序，將所有容器編排在一起以一起啟動，通信和關閉可能很快變得很麻煩。
